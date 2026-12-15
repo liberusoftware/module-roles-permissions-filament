@@ -20,7 +20,7 @@ use Spatie\Permission\Models\Role as SpatieRole;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    if (! class_exists(User::class)) {
+    if (! class_exists(User::class) || ! method_exists(User::class, 'factory')) {
         $this->markTestSkipped('Host User model is required for RoleResource Livewire integration tests.');
     }
 

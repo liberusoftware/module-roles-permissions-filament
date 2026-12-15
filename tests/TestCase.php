@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Liberu\Foundation\RolesPermissionsFilament\Tests;
 
+use Filament\Facades\Filament;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Liberu\Foundation\RolesPermissions\RolesPermissionsServiceProvider;
+use Liberu\Foundation\RolesPermissionsFilament\Tests\Fixtures\TestPanelProvider;
 use Liberu\PackageTestbench\PackageTestCase;
 use Spatie\Permission\PermissionRegistrar;
 use Spatie\Permission\PermissionServiceProvider;
@@ -16,6 +18,8 @@ abstract class TestCase extends PackageTestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        Filament::setCurrentPanel('admin');
 
         if (! Schema::hasTable('audit_logs')) {
             Schema::create('audit_logs', function (Blueprint $table): void {
@@ -54,6 +58,7 @@ abstract class TestCase extends PackageTestCase
             PermissionServiceProvider::class,
             RolesPermissionsServiceProvider::class,
             ...parent::getPackageProviders($app),
+            TestPanelProvider::class,
         ]));
     }
 
