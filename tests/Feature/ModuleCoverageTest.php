@@ -51,6 +51,16 @@ function makePrivilegedTestActor(bool $superAdmin): Authenticatable
         {
             return $this->superAdmin;
         }
+
+        public function hasRole(mixed ...$args): bool
+        {
+            return $this->superAdmin;
+        }
+
+        public function can($abilities, $arguments = []): bool
+        {
+            return $this->superAdmin;
+        }
     };
 }
 
