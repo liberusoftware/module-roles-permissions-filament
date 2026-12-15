@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Models\Team;
+use App\Models\User;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Liberu\Foundation\Organizations\Models\Team as OrganizationTeam;
@@ -18,7 +20,7 @@ use Spatie\Permission\Models\Role as SpatieRole;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    if (! class_exists(\App\Models\User::class)) {
+    if (! class_exists(User::class)) {
         $this->markTestSkipped('Host User model is required for RoleResource Livewire integration tests.');
     }
 
@@ -48,8 +50,8 @@ beforeEach(function () {
 });
 
 it('enforces authorization rules on RoleResource for super admins and regular users', function () {
-    $userClass = \App\Models\User::class;
-    $teamClass = class_exists(\App\Models\Team::class) ? \App\Models\Team::class : OrganizationTeam::class;
+    $userClass = User::class;
+    $teamClass = class_exists(Team::class) ? Team::class : OrganizationTeam::class;
 
     $superAdmin = $userClass::factory()->create();
     setPermissionsTeamId(null);
@@ -90,8 +92,8 @@ it('enforces authorization rules on RoleResource for super admins and regular us
 });
 
 it('lists, creates, edits, validates, and deletes global roles through RoleResource pages', function () {
-    $userClass = \App\Models\User::class;
-    $teamClass = class_exists(\App\Models\Team::class) ? \App\Models\Team::class : OrganizationTeam::class;
+    $userClass = User::class;
+    $teamClass = class_exists(Team::class) ? Team::class : OrganizationTeam::class;
 
     $superAdmin = $userClass::factory()->create();
     $team = $teamClass::factory()->create(['user_id' => $superAdmin->id]);
